@@ -71,7 +71,7 @@ importers:
         version: 10.17.0(supports-color@10.2.2)
       jscodeshift:
         specifier: ^17.4.0
-        version: 17.4.0(supports-color@10.2.2)
+        version: 17.4.1(supports-color@10.2.2)
       playwright:
         specifier: ^1.65.1
         version: 1.66.1
@@ -1414,8 +1414,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  jscodeshift@17.4.0:
-    resolution: {integrity: sha512-i3ESKiiTsGynxzTg5BhsZViD0ai72/6SsI1efDZxG6/5KCoElsmquxtyhXK5lpEgoO7MTNpYkjFEdEL97SkBNg==}
+  jscodeshift@17.4.1:
+    resolution: {integrity: sha512-w0OFPrUOwhlp+WI2k6M8lHt4fvm3rtGxythWcxagsd2jAvbr7U3wJVNYIRafmBTOIjDn+uL2UpX47rJ8O9QFrA==}
     engines: {node: '>=16'}
     hasBin: true
     peerDependencies:
@@ -3268,7 +3268,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  jscodeshift@17.4.0(supports-color@10.2.2):
+  jscodeshift@17.4.1(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/parser': 7.29.8
