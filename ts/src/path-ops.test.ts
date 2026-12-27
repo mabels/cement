@@ -41,6 +41,28 @@ it("join", () => {
   expect(pathOps.join(".", ".", ".", "c")).toBe("c");
 });
 
+it("keeps the root directory for absolute paths", () => {
+  expect(pathOps.dirname("/a")).toBe("/");
+  expect(pathOps.dirname("/")).toBe("/");
+  expect(pathOps.dirname("///a///")).toBe("/");
+  expect(pathOps.basename("/")).toBe("");
+  expect(pathOps.basename("/a")).toBe("a");
+});
+
+it("preserves a leading slash when joining at the root", () => {
+  expect(pathOps.join("/", "a")).toBe("/a");
+  expect(pathOps.join("/a")).toBe("/a");
+  expect(pathOps.join("/")).toBe("/");
+  expect(pathOps.join("/", "a", "b")).toBe("/a/b");
+});
+
+it("removes consecutive dot segments without changing other names", () => {
+  expect(pathOps.join("a", ".", ".", "b")).toBe("a/b");
+  expect(pathOps.dirname("a/././b")).toBe("a");
+  expect(pathOps.join("/././a")).toBe("/a");
+  expect(pathOps.join("a", "..", ".hidden")).toBe("a/../.hidden");
+});
+
 it("pathops is empty", () => {
   expect(() => pathOps.dirname(undefined as unknown as string)).toThrow();
   expect(() => pathOps.dirname(null as unknown as string)).toThrow();
